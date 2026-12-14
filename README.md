@@ -21,6 +21,13 @@ Tap/click mid-flight for the special move:
 - **Classic** 🍊 — HUGE SHOUT shockwave
 - **Heavy** 💥 — TREMENDOUS SLAM straight down
 - **Speedy** 🚀 — WINNING DASH speed boost
+- **Melania** 👠 — elegance flash (area damage)
+- **Vance** 🛋️ — couch bounce back into the air
+- **Musk** 🚀 — rocket boost to Mars
+- **RFK Jr** 💪 — raw-power dash
+
+All characters are original canvas caricatures of public figures
+(political parody), drawn in code — no photos or likeness assets.
 
 8 levels: Fake News Tower, Swamp Fort, Bureaucracy Bridge,
 The Wall (of Paperwork), Swamp Castle, Red Tape Ramparts,

@@ -10,6 +10,11 @@
   projectile trail, floating score popups, combo counter.
 - 3 new levels (8 total): Red Tape Ramparts, Golden Escalator, Swamp Capital.
 - Mute button.
+- Improved Trump caricature: bigger blonde swoop with strands, tan
+  gradient + goggle lines, jaw/chin/jowls, squint, navy suit, long red tie.
+- Cabinet roster: Melania, Vance, Musk and RFK Jr. as playable character
+  types (original caricatures) with their own specials and punchlines,
+  mixed into levels 3-8.
 
 ## 1.0.0
 - Initial release: 5 levels, 3 Trump types with specials, signed APK.
