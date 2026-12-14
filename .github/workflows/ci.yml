@@ -1,0 +1,11 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JS syntax check
+        run: |
+          python3 -c "import re;open('/tmp/g.js','w').write(re.search(r'<script>(.*)</script>',open('index.html').read(),re.S).group(1))"
+          node --check /tmp/g.js
