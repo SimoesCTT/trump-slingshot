@@ -15,6 +15,9 @@
 - Cabinet roster: Melania, Vance, Musk and RFK Jr. as playable character
   types (original caricatures) with their own specials and punchlines,
   mixed into levels 3-8.
+- Different background scene per level: TV news studio, murky swamp,
+  bureaucracy towers, paper stacks + DENIED stamp, dusk castle,
+  red-tape ribbons, golden tower/escalator, swamp capital dome.
 
 ## 1.0.0
 - Initial release: 5 levels, 3 Trump types with specials, signed APK.

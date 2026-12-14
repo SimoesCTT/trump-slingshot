@@ -371,18 +371,117 @@ function drawTarget(t){ctx.save();ctx.translate(t.x,t.y);
  ctx.fillStyle='#7f8c8d';ctx.font='bold '+Math.max(8,t.r*0.4)+'px sans-serif';ctx.textAlign='center';
  ctx.fillText('§',0,-t.r*0.62);
  ctx.restore();}
+const SCENES=[
+ {sky:['#2c3e70','#7fb2e5'],ground:'#4a6b8a',name:'studio'},
+ {sky:['#5d7a52','#b5c99a'],ground:'#4e6b3a',name:'swamp'},
+ {sky:['#8e9eab','#dfe6ec'],ground:'#7a8288',name:'office'},
+ {sky:['#a8c6e8','#e8f1fa'],ground:'#8a9a5b',name:'paper'},
+ {sky:['#3b2f63','#8e7cc3'],ground:'#4a6741',name:'castle'},
+ {sky:['#7a2e2e','#e8a8a8'],ground:'#6b4a3a',name:'redtape'},
+ {sky:['#8a6d1f','#f7dc6f'],ground:'#9a7b2d',name:'gold'},
+ {sky:['#87b5d9','#eaf4fb'],ground:'#5da34a',name:'capital'}];
+function drawScene(){
+ const sc=SCENES[level%SCENES.length];
+ const g=ctx.createLinearGradient(0,0,0,GROUND);
+ g.addColorStop(0,sc.sky[0]);g.addColorStop(1,sc.sky[1]);
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,GROUND);
+ // sun/moon + clouds (not in studio)
+ if(sc.name!=='studio'){ctx.fillStyle=sc.name==='castle'?'#f4f1de':'#fff59d';
+  ctx.beginPath();ctx.arc(880,70,36,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.85)';
+  for(const[cx,cy]of[[180,70],[460,50],[700,95]]){ctx.beginPath();
+   ctx.ellipse(cx,cy,55,20,0,0,7);ctx.ellipse(cx+35,cy+6,42,16,0,0,7);ctx.fill();}}
+ ctx.save();ctx.globalAlpha=0.55;
+ if(sc.name==='studio'){ // TV news wall
+  for(let r2=0;r2<3;r2++)for(let c2=0;c2<5;c2++){
+   ctx.fillStyle=(r2+c2)%2?'#1a2a4a':'#24365e';
+   ctx.fillRect(40+c2*180,40+r2*130,150,105);
+   ctx.strokeStyle='#c0392b';ctx.lineWidth=4;ctx.strokeRect(40+c2*180,40+r2*130,150,105);
+   ctx.fillStyle='#ecf0f1';ctx.font='bold 20px sans-serif';ctx.textAlign='center';
+   ctx.fillText((r2+c2)%3===0?'BREAKING!':(r2+c2)%3===1?'FAKE?':'LIVE',115+c2*180,100+r2*130);}
+  ctx.fillStyle='#c0392b';ctx.fillRect(0,GROUND-46,W,34);
+  ctx.fillStyle='#fff';ctx.font='bold 22px sans-serif';ctx.textAlign='left';
+  ctx.fillText('+++ TREMENDOUS NEWS +++ SWAMP IN CRISIS +++ RATINGS HUGE +++',20,GROUND-22);}
+ else if(sc.name==='swamp'){ // murky trees, reeds, mist
+  ctx.fillStyle='#3d5a34';
+  for(const tx of[80,300,520,760,900]){ctx.fillRect(tx-8,180,16,300);
+   ctx.beginPath();ctx.ellipse(tx,150,80,60,0,0,7);ctx.fill();
+   ctx.strokeStyle='#3d5a34';ctx.lineWidth=4;
+   for(let i=-2;i<3;i++){ctx.beginPath();ctx.moveTo(tx+i*26,190);
+    ctx.quadraticCurveTo(tx+i*30,280,tx+i*22,340);ctx.stroke();}}
+  ctx.fillStyle='rgba(230,240,220,.35)';
+  for(const[mx,my]of[[240,400],[620,430],[860,390]]){ctx.beginPath();
+   ctx.ellipse(mx,my,220,26,0,0,7);ctx.fill();}
+  ctx.strokeStyle='#557a3d';ctx.lineWidth=4;
+  for(let x=20;x<W;x+=34){ctx.beginPath();ctx.moveTo(x,GROUND);
+   ctx.quadraticCurveTo(x+6,GROUND-46,x-4,GROUND-72);ctx.stroke();}}
+ else if(sc.name==='office'){ // grey bureaucracy towers
+  for(const[bx,bw,bh]of[[40,170,360],[250,140,290],[440,190,400],[680,150,320],[860,130,380]]){
+   ctx.fillStyle='#6e7b85';ctx.fillRect(bx,GROUND-bh,bw,bh);
+   ctx.fillStyle='#f9e79f';
+   for(let wy=GROUND-bh+22;wy<GROUND-30;wy+=38)for(let wx=bx+16;wx<bx+bw-24;wx+=36)
+    if((wx+wy)%3)ctx.fillRect(wx,wy,20,24);}
+  ctx.fillStyle='#5d6d7e';ctx.font='bold 26px sans-serif';ctx.textAlign='center';
+  ctx.fillText('DEPT. OF RED TAPE',700,90);}
+ else if(sc.name==='paper'){ // paper stacks + stamps
+  for(const[px,ph]of[[90,190],[300,260],[540,170],[760,300],[890,210]]){
+   for(let i=0;i<ph;i+=14){ctx.fillStyle=i%28?'#fdfefe':'#eef2f5';
+    ctx.fillRect(px-52,GROUND-i-14,104,13);ctx.strokeStyle='#b8c4cc';ctx.lineWidth=1;
+    ctx.strokeRect(px-52,GROUND-i-14,104,13);}}
+  ctx.save();ctx.translate(700,110);ctx.rotate(-0.22);
+  ctx.strokeStyle='#c0392b';ctx.lineWidth=5;ctx.strokeRect(-105,-34,210,68);
+  ctx.fillStyle='#c0392b';ctx.font='bold 34px sans-serif';ctx.textAlign='center';
+  ctx.fillText('DENIED',0,12);ctx.restore();}
+ else if(sc.name==='castle'){ // swamp castle silhouette, dusk
+  ctx.fillStyle='#2e2752';
+  ctx.fillRect(560,210,320,270);ctx.fillRect(520,140,70,340);ctx.fillRect(850,140,70,340);
+  for(const tx of[555,885]){ctx.beginPath();ctx.moveTo(tx-48,145);ctx.lineTo(tx,60);
+   ctx.lineTo(tx+48,145);ctx.closePath();ctx.fill();}
+  ctx.fillStyle='#f9e79f';
+  for(const[wx,wy]of[[545,210],[875,210],[650,280],[740,280],[700,360],[600,380],[810,380]])
+   ctx.fillRect(wx,wy,22,32);
+  ctx.fillStyle='#ecf0f1';
+  for(const[sx,sy]of[[90,70],[220,130],[380,60],[480,150],[150,210]]){
+   ctx.beginPath();ctx.arc(sx,sy,3,0,7);ctx.fill();}}
+ else if(sc.name==='redtape'){ // giant red ribbons criss-cross
+  ctx.strokeStyle='#c0392b';ctx.lineWidth=26;ctx.lineCap='round';
+  for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(-40,60+i*76);
+   ctx.bezierCurveTo(280,10+i*86,640,120+i*70,1000,40+i*80);ctx.stroke();}
+  ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=3;ctx.setLineDash([16,14]);
+  for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(-40,60+i*76);
+   ctx.bezierCurveTo(280,10+i*86,640,120+i*70,1000,40+i*80);ctx.stroke();}
+  ctx.setLineDash([]);
+  ctx.fillStyle='#7b241c';ctx.font='bold 30px sans-serif';ctx.textAlign='center';
+  ctx.fillText('FORM 27-B/6 REQUIRED',480,64);}
+ else if(sc.name==='gold'){ // golden tower + escalator
+  ctx.fillStyle='#b7950b';ctx.fillRect(640,60,240,420);
+  ctx.fillStyle='#f7dc6f';
+  for(let wy=90;wy<450;wy+=42)for(let wx=665;wx<850;wx+=44)ctx.fillRect(wx,wy,28,28);
+  ctx.fillStyle='#7d6608';ctx.font='bold 30px sans-serif';ctx.textAlign='center';
+  ctx.fillText('TRUMP-ish TOWER',760,48);
+  ctx.strokeStyle='#d4ac0d';ctx.lineWidth=20;ctx.beginPath();
+  ctx.moveTo(120,GROUND);ctx.lineTo(640,250);ctx.stroke();
+  ctx.strokeStyle='#7d6608';ctx.lineWidth=4;
+  for(let i=0;i<=12;i++){const ex=120+i*43,ey=GROUND-i*19;
+   ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex+34,ey);ctx.stroke();}}
+ else if(sc.name==='capital'){ // dome + columns
+  ctx.fillStyle='#eef3f6';ctx.fillRect(520,300,400,180);
+  for(let cx=545;cx<900;cx+=52)ctx.fillRect(cx,300,26,180);
+  ctx.beginPath();ctx.ellipse(720,300,150,105,0,Math.PI,0);ctx.fill();
+  ctx.fillRect(706,150,28,60);ctx.beginPath();ctx.arc(720,140,16,0,7);ctx.fill();
+  ctx.fillStyle='#c0392b';ctx.fillRect(720,96,52,26);
+  ctx.fillStyle='#2471a3';ctx.fillRect(720,96,22,26);
+  ctx.fillStyle='#7a8a94';ctx.font='bold 24px sans-serif';ctx.textAlign='center';
+  ctx.fillText('SWAMP CAPITAL',720,452);}
+ ctx.restore();
+ // ground
+ ctx.fillStyle=sc.ground;ctx.fillRect(0,GROUND,W,H-GROUND);
+ ctx.fillStyle='rgba(0,0,0,.18)';for(let x=0;x<W;x+=46)ctx.fillRect(x,GROUND,3,10);
+}
 function draw(){
  ctx.clearRect(0,0,W,H);ctx.save();
  if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
- // sun + clouds + hills
- ctx.fillStyle='#fff59d';ctx.beginPath();ctx.arc(880,70,38,0,7);ctx.fill();
- ctx.fillStyle='rgba(255,255,255,.9)';
- for(const[cx,cy]of[[180,70],[460,50],[700,95]]){ctx.beginPath();
-  ctx.ellipse(cx,cy,55,20,0,0,7);ctx.ellipse(cx+35,cy+6,42,16,0,0,7);ctx.fill();}
- ctx.fillStyle='#7fbf6a';ctx.beginPath();ctx.ellipse(240,520,420,90,0,Math.PI,0);ctx.fill();
- ctx.fillStyle='#6ab257';ctx.beginPath();ctx.ellipse(780,530,460,100,0,Math.PI,0);ctx.fill();
- ctx.fillStyle='#5da34a';ctx.fillRect(0,GROUND,W,H-GROUND);
- ctx.fillStyle='#4c8a3d';for(let x=0;x<W;x+=46)ctx.fillRect(x,GROUND,3,10);
+ drawScene();
  // queue waiting Trumps
  queue.forEach((qi,i)=>drawChar(52+i*46,GROUND-20,TYPES[qi].r*0.8,TYPES[qi],0));
  // slingshot

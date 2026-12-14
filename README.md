@@ -37,7 +37,8 @@ Score: block 100, swamp-bot 500, unused Trump bonus 1000.
 v1.1 adds a punchline engine (40+ original parody phrases in speech
 bubbles), synthesized voice-like mumble sounds (formant-filtered WebAudio
 — not voice samples or recordings), crowd cheers, confetti, combos,
-trails, floating score popups and a mute button.
+trails, floating score popups, a mute button, the cabinet roster
+(Melania/Vance/Musk/RFK Jr.) and a different background scene per level.
 
 ## Build Android APK
 `./build-apk.sh` (needs Android SDK build-tools 34 + JDK; paths configurable
