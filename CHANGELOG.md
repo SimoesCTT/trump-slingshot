@@ -1,0 +1,15 @@
+# Changelog
+
+## 1.1.0
+- Punchline engine: 40+ original parody phrases for launches, specials,
+  hits, drained targets, wins, losses and idle taunts.
+- Speech bubbles with pop-in animation above the projectile and targets.
+- Synthesized voice-like mumble (formant-filtered WebAudio syllable blips).
+  Not a voice sample, not a recording, not an impersonation.
+- Crowd-cheer noise + fanfare on level clear, confetti rain, screen flash,
+  projectile trail, floating score popups, combo counter.
+- 3 new levels (8 total): Red Tape Ramparts, Golden Escalator, Swamp Capital.
+- Mute button.
+
+## 1.0.0
+- Initial release: 5 levels, 3 Trump types with specials, signed APK.

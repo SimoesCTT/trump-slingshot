@@ -11,7 +11,7 @@ assets, characters or level designs are used.
 
 ## Play
 - Web: open `index.html` in any browser (or serve the folder).
-- Android: download the signed APK from the [v1.0.0 release](https://github.com/SimoesCTT/trump-slingshot/releases/tag/v1.0.0)
+- Android: download the signed APK from the [v1.1.0 release](https://github.com/SimoesCTT/trump-slingshot/releases/tag/v1.1.0)
   (landscape, offline, no permissions, no ads, no trackers, no internet).
   Release-signed (RSA-4096, cert SHA-256 `cfe5477b82f7461d3c828d5c0f98273f4f42638289a5f574429923f6d902fd02`).
 
@@ -22,9 +22,15 @@ Tap/click mid-flight for the special move:
 - **Heavy** 💥 — TREMENDOUS SLAM straight down
 - **Speedy** 🚀 — WINNING DASH speed boost
 
-5 levels: Fake News Tower, Swamp Fort, Bureaucracy Bridge,
-The Wall (of Paperwork), Swamp Castle. Materials: glass / wood / stone / gold.
+8 levels: Fake News Tower, Swamp Fort, Bureaucracy Bridge,
+The Wall (of Paperwork), Swamp Castle, Red Tape Ramparts,
+Golden Escalator, Swamp Capital. Materials: glass / wood / stone / gold.
 Score: block 100, swamp-bot 500, unused Trump bonus 1000.
+
+v1.1 adds a punchline engine (40+ original parody phrases in speech
+bubbles), synthesized voice-like mumble sounds (formant-filtered WebAudio
+— not voice samples or recordings), crowd cheers, confetti, combos,
+trails, floating score popups and a mute button.
 
 ## Build Android APK
 `./build-apk.sh` (needs Android SDK build-tools 34 + JDK; paths configurable
