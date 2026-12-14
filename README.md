@@ -11,8 +11,9 @@ assets, characters or level designs are used.
 
 ## Play
 - Web: open `index.html` in any browser (or serve the folder).
-- Android: install `TrumpSlingshot.apk` (landscape, offline, no permissions,
-  no ads, no trackers, no internet).
+- Android: download the signed APK from the [v1.0.0 release](https://github.com/SimoesCTT/trump-slingshot/releases/tag/v1.0.0)
+  (landscape, offline, no permissions, no ads, no trackers, no internet).
+  Release-signed (RSA-4096, cert SHA-256 `cfe5477b82f7461d3c828d5c0f98273f4f42638289a5f574429923f6d902fd02`).
 
 ## How to play
 Drag the Trump back, release to launch. Dotted line shows trajectory.
@@ -27,7 +28,10 @@ Score: block 100, swamp-bot 500, unused Trump bonus 1000.
 
 ## Build Android APK
 `./build-apk.sh` (needs Android SDK build-tools 34 + JDK; paths configurable
-via `ANDROID_SDK` / `JAVA_HOME` env vars).
+via `ANDROID_SDK` / `JAVA_HOME` env vars). Default is a debug signature;
+for a release build set `RELEASE_KEYSTORE`, `RELEASE_KEY_ALIAS`,
+`RELEASE_STORE_PASS_FILE` and `RELEASE_KEY_PASS_FILE` (password files,
+never hard-coded).
 
 ## Licence
 Source-Available Licence 1.0 — see LICENSE. Political parody caricature;
