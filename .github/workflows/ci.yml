@@ -9,3 +9,10 @@ jobs:
         run: |
           python3 -c "import re;open('/tmp/g.js','w').write(re.search(r'<script>(.*)</script>',open('index.html').read(),re.S).group(1))"
           node --check /tmp/g.js
+          node --check ads/house-ads.js
+      - name: House-ad selection tests (F-Droid flavour)
+        run: node --test tests/house-ads.test.js
+      - name: Paid flavour must contain zero ad code
+        run: |
+          ! grep -q "house-ad\|fdroid-trump" index.html
+          grep -q "fdroid-trump" ads/house-ads.js

@@ -47,6 +47,21 @@ for a release build set `RELEASE_KEYSTORE`, `RELEASE_KEY_ALIAS`,
 `RELEASE_STORE_PASS_FILE` and `RELEASE_KEY_PASS_FILE` (password files,
 never hard-coded).
 
+### Flavours: paid vs F-Droid house ads
+- `FLAVOR=paid ./build-apk.sh` (default) — **zero ad code**: `index.html`
+  is bundled exactly as-is. This is the paid/store build.
+- `FLAVOR=fdroid ./build-apk.sh` — inlines `ads/house-ads.js` into the
+  bundled page: a dismissible **house-ad card between levels** (every
+  second Next press, never the first) promoting the developer's own
+  bundles, links tagged `?ref=fdroid-trump`. Creatives are bundled text;
+  nothing is fetched at runtime — no ad network/SDK, no analytics, no
+  tracking, and the app still declares **no INTERNET permission** (tapping
+  a card hands the URL to the system browser). Output defaults to
+  `TrumpSlingshot-fdroid.apk`; `APK_OUT=...` overrides either flavour.
+- F-Droid metadata for the fdroid flavour must declare the **Ads**
+  anti-feature (house ads for the developer's other apps).
+- Ad selection logic tests: `node --test tests/house-ads.test.js`
+
 ## Licence
 Source-Available Licence 1.0 — see LICENSE. Political parody caricature;
 not affiliated with or endorsed by Donald Trump, the Trump Organization,

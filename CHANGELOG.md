@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- Build flavours via `FLAVOR` in `build-apk.sh`: `paid` (default, zero ad
+  code) and `fdroid` (self-served between-level house-ad card from
+  `ads/house-ads.js` — bundled creatives, dismissible, `?ref=fdroid-trump`,
+  no SDK/tracking/INTERNET permission). Selection-logic tests in `tests/`.
+
 ## 1.1.0
 - Punchline engine: 40+ original parody phrases for launches, specials,
   hits, drained targets, wins, losses and idle taunts.
