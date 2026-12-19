@@ -1,5 +1,11 @@
 # 🍊 Trump Slingshot — Drain the Swamp!
 
+
+<!-- payhip-funnel -->
+> **▶ Get Trump Slingshot ready to use:** [Buy on Payhip — instant download](https://payhip.com/b/1iDbl?utm_source=github&utm_medium=readme&utm_campaign=trump-slingshot) · Support: amexsimoes@gmail.com
+> Prefer building from source? This repo has you covered — see the install/build docs below.
+<!-- /payhip-funnel -->
+
 Original physics slingshot parody game. Launch caricature Trumps from a
 slingshot, smash the Fake News / Bureaucracy / Swamp towers, drain the
 swamp-bot targets.
